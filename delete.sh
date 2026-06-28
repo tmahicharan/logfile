@@ -28,16 +28,16 @@ VALIDATE() {
     fi
 }
 
-PATH=/home/ec2-user/source.log
+file_path=/home/ec2-user/source.log
 
-if [ !d $PATH ]; then
+if [ ! -d $file_path ]; then
     echo -e " $R ERROR $N :Path doesn't exist "
     exit 1
 fi
 
-file_system=$(find $PATH -name "*.log" -mtime +14) 
+file_system=$(find $file_path -name "*.log" -mtime +14) 
 
-while IFS = read -r file
+while IFS= read -r file
 do
     echo "Files to delete is : $file"
     rm -rf $file
